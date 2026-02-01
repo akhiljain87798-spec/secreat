@@ -2,679 +2,653 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Valentine's Day Button Game</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You ✨</title>
     <style>
+        /* Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow-x: hidden;
-            touch-action: manipulation;
-        }
-        
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            background: linear-gradient(135deg, #f8e1f4, #e0c3f7, #c2e6ff);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            overflow-x: hidden;
             position: relative;
-            padding: 15px;
         }
-        
+
         .container {
-            text-align: center;
-            padding: 20px 15px;
-            width: 100%;
-            max-width: 500px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
             z-index: 10;
-            position: relative;
-            background-color: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border-radius: 25px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 3s forwards 0.5s;
         }
-        
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
         h1 {
-            color: #d32f2f;
-            font-size: clamp(2rem, 8vw, 3.5rem);
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-            line-height: 1.2;
+            font-size: 2.5rem;
+            color: #6a4c93;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
         }
-        
-        .subtitle {
-            color: #880e4f;
-            font-size: clamp(1rem, 4vw, 1.3rem);
-            margin-bottom: 25px;
-            line-height: 1.4;
-            padding: 0 10px;
-        }
-        
-        .buttons-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            margin: 30px 0;
+
+        /* Letter Section */
+        .letter-container {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(106, 76, 147, 0.3);
+            margin-bottom: 40px;
             position: relative;
+            overflow: hidden;
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            box-shadow: inset 0 0 15px rgba(255, 215, 232, 0.7);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .letter {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #333;
+            position: relative;
+            z-index: 2;
             min-height: 200px;
         }
-        
-        .valentine-button {
-            padding: clamp(16px, 4vw, 22px) clamp(30px, 8vw, 50px);
-            font-size: clamp(1.2rem, 5vw, 1.8rem);
+
+        .video-container {
+            display: none;
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            margin-bottom: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(106, 76, 147, 0.3), 0 0 30px rgba(255, 215, 232, 0.5);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Surprise Button */
+        .surprise-button-container {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .surprise-button {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 300% 300%;
+            animation: gradientButton 5s ease infinite;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 15px 40px;
             border: none;
             border-radius: 50px;
             cursor: pointer;
+            box-shadow: 0 5px 20px rgba(161, 140, 209, 0.5);
             transition: all 0.3s ease;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-            font-weight: bold;
             position: relative;
-            z-index: 5;
-            width: 100%;
-            max-width: 300px;
-            touch-action: manipulation;
+            overflow: hidden;
+            z-index: 2;
         }
-        
-        #yes-button {
-            background: linear-gradient(145deg, #e91e63, #ff4081);
-            color: white;
-            transform: rotate(-2deg);
-        }
-        
-        #no-button {
-            background: linear-gradient(145deg, #4a148c, #7c43bd);
-            color: white;
-            transform: rotate(2deg);
-        }
-        
-        .valentine-button:active {
-            transform: scale(0.98) rotate(0deg);
-        }
-        
-        .message {
-            background-color: rgba(255, 255, 255, 0.95);
-            padding: 20px 15px;
-            border-radius: 15px;
-            margin-top: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            font-size: clamp(1rem, 4vw, 1.2rem);
-            color: #880e4f;
-            display: none;
-            line-height: 1.5;
-        }
-        
-        .instructions {
-            background-color: rgba(255, 255, 255, 0.85);
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 20px;
-            color: #d32f2f;
-            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
-            line-height: 1.4;
-        }
-        
-        .instructions i {
-            margin: 0 5px;
-        }
-        
-        /* Mobile-specific instructions */
-        .mobile-instructions {
-            display: block;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            color: #e91e63;
-            font-weight: bold;
-        }
-        
-        .desktop-instructions {
-            display: none;
-        }
-        
-        /* Balloons - Reduced quantity and size for mobile */
-        .balloon {
-            position: absolute;
-            width: clamp(40px, 10vw, 60px);
-            height: clamp(50px, 12vw, 70px);
-            border-radius: 50%;
-            z-index: 1;
-            animation: float 10s infinite ease-in-out;
-        }
-        
-        .balloon:before {
+
+        .surprise-button::before {
             content: '';
             position: absolute;
-            width: 1.5px;
-            height: 40px;
-            background-color: rgba(0, 0, 0, 0.2);
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 55px;
+            background: linear-gradient(45deg, #ffccf9, #b28cff, #b28cff, #9cecff);
+            background-size: 300% 300%;
+            animation: gradientButton 5s ease infinite;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(8px);
         }
-        
-        .balloon-1 {
-            background-color: #ff4081;
-            top: 5%;
-            left: 5%;
-            animation-delay: 0s;
+
+        .surprise-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(161, 140, 209, 0.7);
         }
-        
-        .balloon-2 {
-            background-color: #f50057;
-            top: 10%;
-            right: 5%;
-            animation-delay: 2s;
+
+        .surprise-button:active {
+            transform: translateY(1px);
         }
-        
-        .balloon-3 {
-            background-color: #c51162;
-            bottom: 20%;
-            left: 3%;
-            animation-delay: 4s;
-        }
-        
-        .balloon-4 {
-            background-color: #ff80ab;
-            bottom: 15%;
-            right: 5%;
-            animation-delay: 6s;
-        }
-        
-        /* Hearts - Reduced quantity for mobile */
-        .heart {
-            position: absolute;
-            background-color: #ff4081;
-            width: clamp(20px, 6vw, 30px);
-            height: clamp(20px, 6vw, 30px);
-            transform: rotate(45deg);
-            z-index: 1;
-            animation: float 8s infinite ease-in-out;
-        }
-        
-        .heart:before, .heart:after {
-            content: '';
-            width: inherit;
-            height: inherit;
-            background-color: #ff4081;
-            border-radius: 50%;
-            position: absolute;
-        }
-        
-        .heart:before {
-            top: -50%;
-            left: 0;
-        }
-        
-        .heart:after {
+
+        /* Surprise Modal */
+        .modal-overlay {
+            position: fixed;
             top: 0;
-            left: -50%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
         }
-        
-        .heart-1 {
-            top: 15%;
-            left: 85%;
-            animation-delay: 1s;
+
+        .modal {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(255, 215, 232, 0.8);
+            text-align: center;
         }
-        
-        .heart-2 {
-            top: 80%;
-            left: 90%;
-            animation-delay: 3s;
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
         }
-        
-        .heart-3 {
-            top: 90%;
-            left: 10%;
-            animation-delay: 5s;
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
         }
-        
-        /* Animations optimized for mobile performance */
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0) rotate(0deg);
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-body {
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #6a4c93;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Playlist Styling */
+        .playlist {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(240, 240, 255, 0.7);
+            transition: all 0.2s ease;
+        }
+
+        .playlist-item:hover {
+            background: rgba(225, 225, 255, 0.9);
+            transform: translateX(5px);
+        }
+
+        .playlist-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .playlist-item-info {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .playlist-item-title {
+            font-weight: bold;
+            color: #6a4c93;
+        }
+
+        .playlist-item-artist {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .playlist-item-play {
+            background: none;
+            border: none;
+            color: #6a4c93;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid #6a4c93;
+            color: #6a4c93;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #6a4c93;
+            color: white;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.7;
+            z-index: 1;
+            animation-name: float;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        /* Music Controls */
+        .music-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(106, 76, 147, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-controls:hover {
+            transform: scale(1.1);
+        }
+
+        .music-controls i {
+            color: #6a4c93;
+            font-size: 24px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientBackground {
+            0% {
+                background-position: 0% 50%;
             }
             50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes gradientButton {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
                 transform: translateY(-20px) rotate(5deg);
             }
         }
-        
-        @keyframes moveButton {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(40px, -30px) rotate(10deg);
-            }
-            50% {
-                transform: translate(-30px, 20px) rotate(-5deg);
-            }
-            75% {
-                transform: translate(20px, -15px) rotate(5deg);
-            }
-            100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
+
+        /* Cursor Effect */
+        .cursor-effect {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 182, 193, 0.7);
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease;
+            opacity: 0;
         }
-        
-        /* Mobile-specific button movement */
-        @keyframes moveButtonMobile {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(30px, -20px) rotate(8deg);
-            }
-            50% {
-                transform: translate(-25px, 15px) rotate(-4deg);
-            }
-            75% {
-                transform: translate(15px, -10px) rotate(4deg);
-            }
-            100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-        }
-        
-        /* Footer optimized for mobile */
-        footer {
-            position: fixed;
-            bottom: 10px;
-            width: 100%;
-            text-align: center;
-            color: #880e4f;
-            font-size: clamp(0.7rem, 3vw, 0.9rem);
-            z-index: 10;
-            padding: 0 15px;
-            left: 0;
-        }
-        
-        /* Mobile landscape optimization */
-        @media (orientation: landscape) and (max-height: 600px) {
-            .container {
-                padding: 10px;
-                margin-top: 20px;
-            }
-            
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
             h1 {
                 font-size: 2rem;
-                margin-bottom: 5px;
             }
-            
-            .subtitle {
-                font-size: 0.9rem;
-                margin-bottom: 15px;
+
+            .container {
+                padding: 15px;
             }
-            
-            .buttons-container {
-                flex-direction: row;
-                justify-content: center;
-                gap: 15px;
-                min-height: 120px;
-                margin: 15px 0;
+
+            .letter-container {
+                padding: 20px;
             }
-            
-            .valentine-button {
-                padding: 12px 20px;
+
+            .letter {
+                font-size: 1rem;
+            }
+
+            .surprise-button {
                 font-size: 1.2rem;
-                max-width: 180px;
+                padding: 12px 30px;
             }
-            
-            .balloon, .heart {
-                display: none;
+
+            .floating-element {
+                max-width: 40px;
+                max-height: 40px;
             }
-            
-            .balloon-1, .balloon-2 {
-                display: block;
-            }
-        }
-        
-        /* Tablet and larger mobile screens */
-        @media (min-width: 768px) {
-            body {
-                padding: 30px;
-            }
-            
-            .container {
-                padding: 30px;
-                max-width: 600px;
-            }
-            
-            .buttons-container {
-                flex-direction: row;
-                justify-content: center;
-                gap: 30px;
-                min-height: auto;
-            }
-            
-            .valentine-button {
-                width: auto;
-                min-width: 180px;
-            }
-            
-            .mobile-instructions {
-                display: none;
-            }
-            
-            .desktop-instructions {
-                display: block;
-            }
-            
-            /* Show more decorations on larger screens */
-            .balloon, .heart {
-                display: block;
-            }
-        }
-        
-        /* Large screens */
-        @media (min-width: 1024px) {
-            .container {
-                max-width: 700px;
-                padding: 40px;
-            }
-            
-            .valentine-button:hover {
-                transform: scale(1.05) rotate(0deg);
-            }
-            
-            .valentine-button:active {
-                transform: scale(0.98) rotate(0deg);
-            }
-        }
-        
-        /* Reduce motion for accessibility */
-        @media (prefers-reduced-motion: reduce) {
-            .balloon, .heart {
-                animation: none;
-            }
-            
-            @keyframes moveButton {
-                animation: none;
-            }
-            
-            @keyframes moveButtonMobile {
-                animation: none;
-            }
-        }
-        
-        /* Game stats */
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 20px;
-            background-color: rgba(255, 255, 255, 0.8);
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-        }
-        
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .stat-value {
-            font-weight: bold;
-            font-size: 1.2rem;
-            color: #e91e63;
-        }
-        
-        .stat-label {
-            font-size: 0.8rem;
-            color: #880e4f;
-            margin-top: 3px;
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
-        <h1>Will You Be My Valentine? <i class="fas fa-heart"></i></h1>
-        <p class="subtitle">Try to tap on a button to give your answer... but they're shy! 💘</p>
-        
-        <div class="buttons-container" id="buttons-area">
-            <button id="yes-button" class="valentine-button">YES! <i class="fas fa-heart"></i></button>
-            <button id="no-button" class="valentine-button">NO <i class="fas fa-heart-broken"></i></button>
+        <header>
+            <h1>For My Dearest Friend ❤️</h1>
+        </header>
+
+        <div class="letter-container">
+            <div class="letter" id="typed-text"></div>
         </div>
-        
-        <div class="instructions">
-            <p><i class="fas fa-mobile-alt"></i> Tap the buttons quickly! They'll try to escape!</p>
-            <p class="mobile-instructions">(Tap fast - they move on touch!)</p>
-            <p class="desktop-instructions">(Hover or click to make them move!)</p>
+
+        <div class="video-container" id="video-message">
+            <!-- Replace with your video embed code -->
+            <iframe src="about:blank" frameborder="0" allowfullscreen></iframe>
         </div>
-        
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-value" id="attempts-count">0</div>
-                <div class="stat-label">Attempts</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value" id="catches-count">0</div>
-                <div class="stat-label">Catches</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value" id="moves-count">0</div>
-                <div class="stat-label">Escapes</div>
-            </div>
+
+        <div class="surprise-button-container">
+            <button class="surprise-button" id="surprise-button">
+                Click for a Surprise! 🎁
+            </button>
         </div>
-        
-        <div id="message" class="message"></div>
+
+        <div class="navigation">
+            <a href="javascript:history.back()" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Birthday Cake
+            </a>
+        </div>
     </div>
-    
-    <!-- Reduced number of decorations for mobile performance -->
-    <div class="balloon balloon-1"></div>
-    <div class="balloon balloon-2"></div>
-    <div class="balloon balloon-3"></div>
-    <div class="balloon balloon-4"></div>
-    
-    <div class="heart heart-1"></div>
-    <div class="heart heart-2"></div>
-    <div class="heart heart-3"></div>
-    
-    <footer>
-        Made with <i class="fas fa-heart" style="color:#e91e63"></i> for Valentine's Day | Tap to catch!
-    </footer>
-    
+
+    <!-- Modal for Surprise -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">×</button>
+            <div class="modal-header">
+                <h2>🎉 Your Special Surprise! 🎉</h2>
+            </div>
+            <div class="modal-body">
+                <div class="playlist">
+                    <h3 style="margin-bottom: 15px;">Songs That Remind Me of Us 💕</h3>
+                    <div class="playlist-item">
+                        <img src="3.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Our Favorite Memory</div>
+                            <div class="playlist-item-artist">That Artist You Love</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="1.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">That Summer Night</div>
+                            <div class="playlist-item-artist">The Adventure Band</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="6.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Inside Joke Anthem</div>
+                            <div class="playlist-item-artist">Laugh Out Loud</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="2.jpeg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Remember When</div>
+                            <div class="playlist-item-artist">The Friendship Vibes</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="5.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Birthday Wishes</div>
+                            <div class="playlist-item-artist">Happy Songs</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <a href="#" download class="back-button" style="background: #ffb6c1; border-color: #ffb6c1; color: white;">
+                        <i class="fas fa-download"></i> Download Your Digital Gift
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Controls -->
+    <div class="music-controls" id="music-toggle">
+        <i class="fas fa-volume-mute" id="music-icon"></i>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="click-sound" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_bb630cc098.mp3?filename=cute-notification-ringtone-1-173850.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="background-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=relaxing-145038.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.5.1/confetti.browser.min.js"></script>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const yesButton = document.getElementById('yes-button');
-            const noButton = document.getElementById('no-button');
-            const messageDiv = document.getElementById('message');
-            const buttonsArea = document.getElementById('buttons-area');
+            // Fade in animation
+            setTimeout(() => {
+                document.querySelector('.container').style.opacity = 1;
+            }, 500);
+
+            // Typewriter effect for letter
+            const letterContent = "My dearest friend,\n\nAs I sit here thinking about all our memories together, I can't help but smile. From our late-night talks to our spontaneous adventures, you've filled my life with so much joy and laughter. You've been my shoulder to cry on, my partner in crime, and my biggest supporter.\n\nOn your special day, I want you to know how grateful I am to have you in my life. You make every day brighter just by being you - kind, funny, and incredibly thoughtful.\n\nHappy Birthday to my favorite person in the world! Here's to many more years of friendship, laughter, and creating memories together.\n\nWith all my love,\n[Your Name]";
             
-            // Game stats
-            let attempts = 0;
-            let catches = 0;
-            let moves = 0;
-            const attemptsCount = document.getElementById('attempts-count');
-            const catchesCount = document.getElementById('catches-count');
-            const movesCount = document.getElementById('moves-count');
-            
-            // Check if device is mobile/touchscreen
-            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-            
-            // Function to move a button randomly with boundaries
-            function moveButton(button) {
-                const container = document.querySelector('.container');
-                const containerRect = container.getBoundingClientRect();
-                const buttonsContainer = document.querySelector('.buttons-container');
-                const buttonsRect = buttonsContainer.getBoundingClientRect();
-                
-                // Calculate random position within the buttons container
-                const buttonWidth = button.offsetWidth;
-                const buttonHeight = button.offsetHeight;
-                
-                // Ensure button stays within the buttons container
-                const maxX = buttonsRect.width - buttonWidth - 10;
-                const maxY = buttonsRect.height - buttonHeight - 10;
-                
-                // Don't move if container is too small
-                if (maxX <= 0 || maxY <= 0) return;
-                
-                const randomX = Math.floor(Math.random() * maxX);
-                const randomY = Math.floor(Math.random() * maxY);
-                
-                // Apply the new position
-                button.style.position = 'absolute';
-                button.style.left = `${randomX}px`;
-                button.style.top = `${randomY}px`;
-                
-                // Use mobile-optimized animation for touch devices
-                const animationType = isTouchDevice ? 'moveButtonMobile' : 'moveButton';
-                button.style.animation = `${animationType} 0.4s ease-in-out`;
-                
-                // Update moves counter
-                moves++;
-                movesCount.textContent = moves;
-                
-                // Remove animation after it completes
-                setTimeout(() => {
-                    button.style.animation = '';
-                }, 400);
-            }
-            
-            // Function to show a message when a button is "caught"
-            function showMessage(buttonType) {
-                let message = '';
-                let icon = '';
-                
-                if (buttonType === 'yes') {
-                    message = "🎉 Yay! You caught the YES button! You're my Valentine! 💖";
-                    icon = '<i class="fas fa-heart" style="color:#e91e63; margin:0 5px;"></i>';
-                    messageDiv.style.background = 'linear-gradient(145deg, #e91e63, #ff4081)';
-                    messageDiv.style.color = 'white';
-                    
-                    // Add celebration effect
-                    celebrate();
-                } else {
-                    message = "😢 Oh no! You caught the NO button... But I'll keep trying to win your heart! 💘";
-                    icon = '<i class="fas fa-heart-broken" style="color:#4a148c; margin:0 5px;"></i>';
-                    messageDiv.style.background = 'linear-gradient(145deg, #4a148c, #7c43bd)';
-                    messageDiv.style.color = 'white';
-                }
-                
-                messageDiv.innerHTML = `<p>${icon} ${message} ${icon}</p>`;
-                messageDiv.style.display = 'block';
-                
-                // Update catches counter
-                catches++;
-                catchesCount.textContent = catches;
-                
-                // Hide message after 5 seconds
-                setTimeout(() => {
-                    messageDiv.style.display = 'none';
-                }, 5000);
-            }
-            
-            // Celebration effect
-            function celebrate() {
-                // Create temporary hearts
-                for (let i = 0; i < 8; i++) {
-                    const heart = document.createElement('div');
-                    heart.className = 'heart';
-                    heart.style.position = 'fixed';
-                    heart.style.left = `${50 + (i % 4) * 25}%`;
-                    heart.style.top = '50%';
-                    heart.style.zIndex = '100';
-                    heart.style.animation = 'float 1.5s ease-in-out forwards';
-                    
-                    document.body.appendChild(heart);
-                    
-                    // Remove after animation
+            new Typed('#typed-text', {
+                strings: [letterContent],
+                typeSpeed: 30,
+                showCursor: true,
+                cursorChar: '|',
+                onComplete: function() {
                     setTimeout(() => {
-                        if (heart.parentNode) {
-                            heart.parentNode.removeChild(heart);
-                        }
-                    }, 1500);
+                        document.querySelector('.surprise-button').classList.add('animate__animated', 'animate__pulse', 'animate__infinite');
+                    }, 1000);
                 }
-            }
-            
-            // Handle button interactions - optimized for mobile
-            function setupButtonEvents(button) {
-                // For mobile/touch devices
-                if (isTouchDevice) {
-                    // Touch events for mobile
-                    button.addEventListener('touchstart', function(e) {
-                        e.preventDefault();
-                        attempts++;
-                        attemptsCount.textContent = attempts;
-                        
-                        // 80% chance to move on mobile (easier to tap)
-                        if (Math.random() > 0.2) {
-                            moveButton(this);
-                        } else {
-                            // If button doesn't move, it's caught
-                            const buttonType = this.id === 'yes-button' ? 'yes' : 'no';
-                            showMessage(buttonType);
-                        }
-                    }, { passive: false });
-                    
-                    // Also move on touchmove (when user tries to follow the button)
-                    button.addEventListener('touchmove', function(e) {
-                        e.preventDefault();
-                    }, { passive: false });
-                } 
-                // For desktop devices
-                else {
-                    // Mouse events for desktop
-                    button.addEventListener('mouseenter', function(e) {
-                        attempts++;
-                        attemptsCount.textContent = attempts;
-                        
-                        // 70% chance to move on desktop
-                        if (Math.random() > 0.3) {
-                            moveButton(this);
-                        }
-                    });
-                    
-                    button.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        const buttonType = this.id === 'yes-button' ? 'yes' : 'no';
-                        showMessage(buttonType);
-                    });
-                }
-            }
-            
-            // Set up events for both buttons
-            setupButtonEvents(yesButton);
-            setupButtonEvents(noButton);
-            
-            // Add some random movement occasionally (less frequent on mobile)
-            const randomMoveInterval = isTouchDevice ? 4000 : 3000;
-            setInterval(() => {
-                if (Math.random() > 0.7) { // 30% chance
-                    moveButton(Math.random() > 0.5 ? yesButton : noButton);
-                }
-            }, randomMoveInterval);
-            
-            // Prevent context menu on buttons (for mobile long-press)
-            yesButton.addEventListener('contextmenu', e => e.preventDefault());
-            noButton.addEventListener('contextmenu', e => e.preventDefault());
-            
-            // Handle window resize to adjust button positions
-            window.addEventListener('resize', function() {
-                // Reset button positions on resize
-                yesButton.style.position = '';
-                yesButton.style.left = '';
-                yesButton.style.top = '';
-                noButton.style.position = '';
-                noButton.style.left = '';
-                noButton.style.top = '';
             });
+
+            // Create floating elements
+            const floatingElements = [
+                { type: 'heart', color: '#ff6b8a', size: '20px' },
+                { type: 'heart', color: '#f48fb1', size: '30px' },
+                { type: 'star', color: '#ffd54f', size: '25px' },
+                { type: 'star', color: '#ffecb3', size: '15px' },
+                { type: 'teddy', emoji: '🧸', size: '30px' },
+                { type: 'sparkle', emoji: '✨', size: '25px' },
+                { type: 'sparkle', emoji: '✨', size: '20px' },
+                { type: 'heart', color: '#ff6b8a', size: '25px' },
+                { type: 'star', color: '#ffd54f', size: '20px' },
+                { type: 'teddy', emoji: '🧸', size: '25px' }
+            ];
+
+            floatingElements.forEach((element, index) => {
+                createFloatingElement(element, index);
+            });
+
+            // Cursor effect
+            document.addEventListener('mousemove', createCursorEffect);
+
+            // Surprise button functionality
+            const surpriseButton = document.getElementById('surprise-button');
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalClose = document.getElementById('modal-close');
+            const clickSound = document.getElementById('click-sound');
+
+            surpriseButton.addEventListener('click', function() {
+                clickSound.play();
+                modalOverlay.classList.add('active');
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            });
+
+            modalClose.addEventListener('click', function() {
+                modalOverlay.classList.remove('active');
+            });
+
+            // Music controls
+            const musicToggle = document.getElementById('music-toggle');
+            const musicIcon = document.getElementById('music-icon');
+            const backgroundMusic = document.getElementById('background-music');
+            let isMusicPlaying = false;
+
+            musicToggle.addEventListener('click', function() {
+                if (isMusicPlaying) {
+                    backgroundMusic.pause();
+                    musicIcon.classList.remove('fa-volume-up');
+                    musicIcon.classList.add('fa-volume-mute');
+                } else {
+                    backgroundMusic.play().catch(e => console.log('Audio play error:', e));
+                    musicIcon.classList.remove('fa-volume-mute');
+                    musicIcon.classList.add('fa-volume-up');
+                }
+                isMusicPlaying = !isMusicPlaying;
+            });
+
+            // Helper Functions
+            function createFloatingElement(element, index) {
+                const floatingElement = document.createElement('div');
+                floatingElement.classList.add('floating-element');
+                
+                if (element.emoji) {
+                    floatingElement.textContent = element.emoji;
+                    floatingElement.style.fontSize = element.size;
+                } else if (element.type === 'heart') {
+                    floatingElement.innerHTML = '<i class="fas fa-heart"></i>';
+                    floatingElement.style.color = element.color;
+                    floatingElement.style.fontSize = element.size;
+                } else if (element.type === 'star') {
+                    floatingElement.innerHTML = '<i class="fas fa-star"></i>';
+                    floatingElement.style.color = element.color;
+                    floatingElement.style.fontSize = element.size;
+                }
+                
+                // Random positioning
+                const randomX = Math.random() * window.innerWidth;
+                const randomY = Math.random() * window.innerHeight;
+                floatingElement.style.left = `${randomX}px`;
+                floatingElement.style.top = `${randomY}px`;
+                
+                // Animation duration and delay
+                const duration = 5 + Math.random() * 10;
+                const delay = Math.random() * 5;
+                floatingElement.style.animationDuration = `${duration}s`;
+                floatingElement.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(floatingElement);
+            }
+
+            function createCursorEffect(e) {
+                const cursorEffect = document.createElement('div');
+                cursorEffect.classList.add('cursor-effect');
+                cursorEffect.style.left = `${e.pageX}px`;
+                cursorEffect.style.top = `${e.pageY}px`;
+                document.body.appendChild(cursorEffect);
+                
+                setTimeout(() => {
+                    cursorEffect.style.opacity = 1;
+                    cursorEffect.style.transform = `translate(-50%, -50%) scale(${Math.random() * 0.5 + 0.5})`;
+                    
+                    setTimeout(() => {
+                        cursorEffect.style.opacity = 0;
+                        setTimeout(() => {
+                            cursorEffect.remove();
+                        }, 500);
+                    }, 300);
+                }, 10);
+            }
         });
     </script>
 </body>
